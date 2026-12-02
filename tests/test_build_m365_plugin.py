@@ -179,7 +179,8 @@ def test_instructions_route_to_tools(built: Path) -> None:
     assert len(instructions) <= 8000
     assert "get_capabilities is only for questions that no tool listed above fits" in instructions
     assert "call sdk_guide with the topic" in instructions
-    assert "Do not use generate_scaffold for code" in instructions
+    assert "Never call find_examples with file_path" in instructions
+    assert "then call sdk_guide for the same workflow and language" in instructions
     assert "workspace_dir" in instructions
     assert "Never ask the user to paste personal data" in instructions
     assert "CORD" not in instructions and "truth set" not in instructions
