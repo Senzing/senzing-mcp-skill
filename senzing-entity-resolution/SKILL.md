@@ -15,7 +15,7 @@ license: Proprietary
 compatibility: Requires the Senzing MCP server (https://mcp.senzing.com/mcp), added through the client MCP configuration or bundled by a plugin
 metadata:
   author: senzing
-  version: "1.48.6"
+  version: "1.49.0"
 ---
 
 # Senzing entity resolution — MCP skill
