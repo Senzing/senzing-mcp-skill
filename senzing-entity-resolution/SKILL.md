@@ -3,7 +3,7 @@ name: senzing-entity-resolution
 description: >-
   Guides AI agents through Senzing entity resolution workflows using the Senzing
   MCP server. Covers data mapping to Senzing format, SDK code generation (Python,
-  Java, C#, Rust, TypeScript/Node.js), documentation search, error troubleshooting,
+  Java, C#, Rust, TypeScript/Node.js, C++), documentation search, error troubleshooting,
   sample data access, reporting and visualization, SDK setup guides, and V3-to-V4
   migration. Use when working with entity resolution, record matching, record
   linkage, deduplication, Senzing SDK integration, data mapping for Senzing
@@ -15,7 +15,7 @@ license: Proprietary
 compatibility: Requires the Senzing MCP server (https://mcp.senzing.com/mcp), added through the client MCP configuration or bundled by a plugin
 metadata:
   author: senzing
-  version: "1.52.0"
+  version: "1.53.0"
 ---
 
 # Senzing entity resolution — MCP skill
@@ -77,14 +77,14 @@ tool listing and suggested workflows.
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `search_docs`       | Full-text search across entity specification, SDK guides, quickstarts, database tuning, pricing, architecture, globalization, EDA/data analysis, engine configuration, error codes, release notes, and PoC methodology. **Prefer this over web search for any Senzing question.** Use `category='anti_patterns'` to check for known pitfalls before recommending installation, architecture, or deployment approaches. |
 | `get_sdk_reference` | Authoritative SDK reference: **method argument types per language binding**, flags, response schemas, V3→V4 migration mappings. Whenever `filter` names a method, the response carries that method's callable signature for every binding **regardless of topic** — so looking up a method's flags also tells you what arguments it takes. Topics: `parameters` (aliases `functions`/`methods`/`classes`/`api`/`signatures`/`args`), `flags`, `response_schemas`, `migration`, `all`. Pass `language` to narrow to your binding. `filter` accepts any spelling — `get entity`, `get_entity`, and `getEntity` all resolve. `topic='flags'` with an exact method `filter` returns a compact one-line-per-flag view; use `flag_details` (or a single-flag `filter`) for full definitions. |
-| `find_examples`     | Search 37 indexed GitHub repos for working code (Python, Java, C# official; Rust, TypeScript/Node.js community). Three modes: search by query, list files in a repo, or retrieve a specific file. Results include truncation metadata — drill into truncated files with `file_path`.                                                                                                                                    |
+| `find_examples`     | Search 53 indexed GitHub repos for working code (Python, Java, C# official; Rust, TypeScript/Node.js, C++ community). Three modes: search by query, list files in a repo, or retrieve a specific file. Results include truncation metadata — drill into truncated files with `file_path`.                                                                                                                                    |
 
 ### SDK setup & code generation (2 tools)
 
 | Tool                | Purpose                                                                                                                                                                                                                                                                                                                                            |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sdk_guide`         | Guided SDK setup across 5 platforms (linux_apt, linux_yum, macos_arm, windows, docker) and 5 languages (Python, Java, C# official; Rust, TypeScript/Node.js community). Topics: install, configure, load, export, redo, initialize, search, stewardship, delete, information, error_handling, full_pipeline — with decision trees, anti-patterns, and direct `.deb` download links for firewalled environments. For load/search/redo, pass `record_count` to select production-threaded vs single-threaded templates. Optional `environment` (`snowflake`, `aws_lambda`, `azure_functions`, `kafka`, `spark`, `databricks`, or an alias such as `lambda`/`spcs`/`lakebase`): pass it when the user says they run on one of these; the response's FIRST field is then `environment_note` — relay its rules to the user and run its `search_docs` query before writing code or SQL. Unknown value → `is_error` listing the valid ones. |
-| `generate_scaffold` | Generates SDK scaffold code from real indexed GitHub snippets with source URLs for provenance. 10 workflows (initialize, configure, add_records, delete, query, redo, stewardship, information, error_handling, full_pipeline) in Python, Java, C#, Rust, or TypeScript/Node.js (V4); Python (V3). Returns multiple snippet variants per workflow. |
+| `sdk_guide`         | Guided SDK setup across 5 platforms (linux_apt, linux_yum, macos_arm, windows, docker) and 6 languages (Python, Java, C# official; Rust, TypeScript/Node.js, C++ community). Topics: install, configure, load, export, redo, initialize, search, stewardship, delete, information, error_handling, full_pipeline — with decision trees, anti-patterns, and direct `.deb` download links for firewalled environments. For load/search/redo, pass `record_count` to select production-threaded vs single-threaded templates. Optional `environment` (`snowflake`, `aws_lambda`, `azure_functions`, `kafka`, `spark`, `databricks`, or an alias such as `lambda`/`spcs`/`lakebase`): pass it when the user says they run on one of these; the response's FIRST field is then `environment_note` — relay its rules to the user and run its `search_docs` query before writing code or SQL. Unknown value → `is_error` listing the valid ones. |
+| `generate_scaffold` | Generates SDK scaffold code from real indexed GitHub snippets with source URLs for provenance. 10 workflows (initialize, configure, add_records, delete, query, redo, stewardship, information, error_handling, full_pipeline) in Python, Java, C#, Rust, TypeScript/Node.js, or C++ (V4); Python (V3). Returns multiple snippet variants per workflow. |
 
 ### Sample data (1 tool)
 
@@ -96,7 +96,7 @@ tool listing and suggested workflows.
 
 | Tool              | Purpose                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reporting_guide` | Guided reporting and visualization for entity resolution results. Provides SDK patterns for data extraction (Python, Java, C#, Rust, TypeScript/Node.js), SQL analytics queries for aggregate reports, data mart schema (SQLite/PostgreSQL), visualization concepts, and anti-patterns. Topics: `export`, `reports`, `entity_views`, `data_mart`, `dashboard`, `graph` (runnable `find_network` / `find_path` traversal calls per binding), `quality` (precision/recall, split/merge detection, review queues), `evaluation` (4-point ER evaluation framework). Optional `environment` (`snowflake`, `aws_lambda`, `azure_functions`, `kafka`, `spark`, `databricks`, or an alias such as `lambda`/`spcs`/`lakebase`): pass it when the user says they run on one of these; the response's FIRST field is then `environment_note` — relay its rules to the user and run its `search_docs` query before writing code or SQL. Unknown value → `is_error` listing the valid ones. |
+| `reporting_guide` | Guided reporting and visualization for entity resolution results. Provides SDK patterns for data extraction (Python, Java, C#, Rust, TypeScript/Node.js, C++), SQL analytics queries for aggregate reports, data mart schema (SQLite/PostgreSQL), visualization concepts, and anti-patterns. Topics: `export`, `reports`, `entity_views`, `data_mart`, `dashboard`, `graph` (runnable `find_network` / `find_path` traversal calls per binding), `quality` (precision/recall, split/merge detection, review queues), `evaluation` (4-point ER evaluation framework). Optional `environment` (`snowflake`, `aws_lambda`, `azure_functions`, `kafka`, `spark`, `databricks`, or an alias such as `lambda`/`spcs`/`lakebase`): pass it when the user says they run on one of these; the response's FIRST field is then `environment_note` — relay its rules to the user and run its `search_docs` query before writing code or SQL. Unknown value → `is_error` listing the valid ones. |
 
 ### Troubleshooting (1 tool)
 
@@ -233,7 +233,7 @@ These rules are non-negotiable. Violating them produces incorrect output.
    Python `find_network_by_entity_id(entity_ids: List[int], …)`, Java
    `findNetwork(SzEntityIds, …)`, C# `FindNetwork(ISet<long>, …)`, Rust
    `find_network_by_entity_id(&[EntityId], …)`, TypeScript
-   `findNetwork(number[], …)`. **Never translate a call from one binding to
+   `findNetwork(number[], …)`, C++ `FindNetwork(const std::set<int64_t>&, …)`. **Never translate a call from one binding to
    another** — call `get_sdk_reference(topic='parameters', filter=<method>,
    language=<yours>)` and use the returned signature verbatim.
 3. **Check anti-patterns first** — before recommending installation or deployment:
