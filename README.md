@@ -99,7 +99,9 @@ The [plugin packages workflow](.github/workflows/plugin-packages.yml) tests and
 builds the ZIP on every pull request and push. When a push to `main` carries a
 plugin version with no GitHub release yet, it creates release `v<version>` with
 the ZIP attached ([`scripts/release_plugin.sh`](scripts/release_plugin.sh)),
-so each version sync produces a ready-to-upload ZIP. OpenAI has no upload API,
+so each version sync produces a ready-to-upload ZIP. The test-and-build job
+runs read-only on every event; only a separate release job, on a push to
+`main` or a published release, holds write access. OpenAI has no upload API,
 so the upload itself stays manual. To build locally:
 
 ```bash
