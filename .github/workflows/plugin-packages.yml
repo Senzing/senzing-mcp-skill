@@ -12,7 +12,11 @@ name: Plugin packages
 # app_version is a new asset there:
 # upload them to the OpenAI plugin submission portal and Partner Center (neither
 # has an upload API). A release published by hand also gets both ZIPs attached.
-# One job builds and releases both, so they never race to create the release.
+# The build job runs with read-only permissions on every event, pull requests
+# included. Only the release job holds contents: write, and it runs only on a
+# push to main or a published release. It takes the ZIPs the build job made
+# and attaches both, one after the other, so they never race to create the
+# release.
 
 on:
   pull_request:
@@ -34,9 +38,14 @@ jobs:
     name: Test and build the plugin ZIPs
     runs-on: ubuntu-latest
     permissions:
-      contents: write # release asset upload
+      contents: read
+    outputs:
+      openai_zip: ${{ steps.openai.outputs.zip }}
+      m365_zip: ${{ steps.m365.outputs.zip }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -88,15 +97,43 @@ jobs:
           path: ${{ steps.m365.outputs.zip }}
           if-no-files-found: error
 
+  release:
+    name: Attach the plugin ZIPs to the release
+    needs: build
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # release asset upload
+    steps:
+      # For scripts/release_plugin.sh and the skill version in SKILL.md. The
+      # token is passed to gh as GH_TOKEN only, never stored in .git/config.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: openai-plugin
+          path: dist
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: m365-plugin
+          path: dist
+
       - name: Attach ZIPs to the release for this version
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-          OPENAI_ZIP: ${{ steps.openai.outputs.zip }}
-          M365_ZIP: ${{ steps.m365.outputs.zip }}
+          OPENAI_ZIP: ${{ needs.build.outputs.openai_zip }}
+          M365_ZIP: ${{ needs.build.outputs.m365_zip }}
           TARGET: ${{ github.sha }}
         run: |
           set -euo pipefail
+          OPENAI_ZIP="dist/$(basename "$OPENAI_ZIP")"
+          M365_ZIP="dist/$(basename "$M365_ZIP")"
           SKILL_VERSION=$(grep -m1 -E '^[[:space:]]*version:[[:space:]]*"' senzing-entity-resolution/SKILL.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           scripts/release_plugin.sh "$OPENAI_ZIP" "$TARGET" "https://platform.openai.com/plugins → Senzing → Upload new version"
           scripts/release_plugin.sh "$M365_ZIP" "$TARGET" "Partner Center → Marketplace offers → senzing → Packages" "$SKILL_VERSION"
@@ -105,7 +142,9 @@ jobs:
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-          OPENAI_ZIP: ${{ steps.openai.outputs.zip }}
-          M365_ZIP: ${{ steps.m365.outputs.zip }}
+          OPENAI_ZIP: ${{ needs.build.outputs.openai_zip }}
+          M365_ZIP: ${{ needs.build.outputs.m365_zip }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" "$OPENAI_ZIP" "$M365_ZIP" --clobber
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" "dist/$(basename "$OPENAI_ZIP")" "dist/$(basename "$M365_ZIP")" --clobber

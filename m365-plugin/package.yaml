@@ -59,9 +59,12 @@ description:
       source links, maps your source data to the Senzing Entity Specification,
       generates Senzing SDK code with source attribution, explains Senzing
       errors, guides SDK installation and provides sample data. The hosted
-      Senzing MCP server supplies the knowledge: it never sees your records and
-      never connects to a live Senzing instance. Entity resolution itself runs
-      in your own environment with your own Senzing SDK.
+      Senzing MCP server supplies the knowledge and never connects to a live
+      Senzing instance. It receives the questions Microsoft Copilot asks it and
+      their arguments, which, when you are mapping, include your source field
+      names, mapping choices and any sample values you share, so do not share
+      personal data or real customer records. Entity resolution itself runs in
+      your own environment with your own Senzing SDK.
     - >-
       Sign up: no account is needed to use this app. To run entity resolution
       on your own data, get the Senzing SDK at {sign_up}
