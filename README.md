@@ -38,8 +38,8 @@ marketplace (e.g. [skillsmp.com](https://skillsmp.com),
 This skill enables AI agents to:
 
 - **Map source data** to Senzing entity resolution format (CSV, JSON, etc.)
-- **Set up the Senzing SDK** with guided install across 5 platforms and 5 languages, including direct package downloads for firewalled environments
-- **Generate SDK code** in Python, Java, C#, Rust and TypeScript/Node.js
+- **Set up the Senzing SDK** with guided install across 5 platforms and 6 languages, including direct package downloads for firewalled environments
+- **Generate SDK code** in Python, Java, C#, Rust, TypeScript/Node.js and C++
 - **Search documentation** across SDK guides, entity specification, quickstarts, and more
 - **Troubleshoot errors** with causes and resolution steps for 450+ error codes
 - **Build reporting** with SQL analytics, data marts, dashboards, graph export and entity resolution quality/evaluation metrics
@@ -166,7 +166,7 @@ Upload the ZIP in Partner Center under **Marketplace offers → senzing → Pack
 See [SKILL.md](senzing-entity-resolution/SKILL.md) for the full skill manifest
 including tool reference, workflows, best practices, and entity resolution glossary.
 
-Verified against Senzing MCP server **v1.52.14** (2026-12). The skill's
+Verified against Senzing MCP server **v1.52.15** (2026-12). The skill's
 `version` field tracks the server version it was validated against.
 
 ## Privacy
