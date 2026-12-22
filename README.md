@@ -99,7 +99,9 @@ The [plugin packages workflow](.github/workflows/plugin-packages.yml) tests and
 builds the ZIP on every pull request and push. When a push to `main` carries a
 plugin version with no GitHub release yet, it creates release `v<version>` with
 the ZIP attached ([`scripts/release_plugin.sh`](scripts/release_plugin.sh)),
-so each version sync produces a ready-to-upload ZIP. OpenAI has no upload API,
+so each version sync produces a ready-to-upload ZIP. The test-and-build job
+runs read-only on every event; only a separate release job, on a push to
+`main` or a published release, holds write access. OpenAI has no upload API,
 so the upload itself stays manual. To build locally:
 
 ```bash
@@ -164,7 +166,7 @@ Upload the ZIP in Partner Center under **Marketplace offers → senzing → Pack
 See [SKILL.md](senzing-entity-resolution/SKILL.md) for the full skill manifest
 including tool reference, workflows, best practices, and entity resolution glossary.
 
-Verified against Senzing MCP server **v1.52.0** (2026-12). The skill's
+Verified against Senzing MCP server **v1.52.15** (2026-12). The skill's
 `version` field tracks the server version it was validated against.
 
 ## Privacy
